@@ -1,0 +1,16 @@
+[Unit]
+Description=Night Watch Fraud Rule Engine
+After=network.target
+
+[Service]
+Type=simple
+User=tahamid
+WorkingDirectory=/home/tahamid/night-watch
+EnvironmentFile=/home/tahamid/night-watch/.env
+ExecStart=/home/tahamid/night-watch/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8090 --workers 1 --loop uvloop --http httptools
+Restart=always
+RestartSec=2
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
